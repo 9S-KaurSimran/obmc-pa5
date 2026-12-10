@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Sneaker Order Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dce5df 0%, #e9e4db 100%);
+            color: #1f2421;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 16px;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .form-card {
+            background-color: #fcfbf8;
+            border: 1px solid #e6e1d6;
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 45px rgba(31, 36, 33, 0.08);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #f3e8e2;
+            color: #b85d3b;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .form-header h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #1f2421;
+            letter-spacing: -0.4px;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            font-size: 0.88rem;
+            color: #6b726e;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2d3330;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 11px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #1f2421;
+            background-color: #ffffff;
+            border: 1px solid #d5d0c5;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: #9ba19d;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            border-color: #c86d4c;
+            box-shadow: 0 0 0 3px rgba(200, 109, 76, 0.14);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+        }
+
+        .helper-text {
+            font-size: 0.78rem;
+            font-style: italic;
+            color: #6b726e;
+            margin-top: 2px;
+        }
+
+        .option-group {
+            border: none;
+            background-color: #f6f4ee;
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #b85d3b;
+            float: left;
+            width: 100%;
+            margin-bottom: 2px;
+        }
+
+        .sub-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1f2421;
+            margin-bottom: 4px;
+        }
+
+        .choice-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #2d3330;
+            cursor: pointer;
+        }
+
+        .choice-item input[type="radio"],
+        .choice-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #c86d4c;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            margin-top: 8px;
+            background-color: #c86d4c;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #b25a3a;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 480px) {
+            .form-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page-wrapper">
+        <div class="form-card">
+            <header class="form-header">
+                <span class="badge">Bespoke Studio</span>
+                <h1>Custom Sneaker Order Form</h1>
+                <p>Design your pair from the ground up.</p>
+            </header>
+
+            <form action="#" method="post">
+                <div class="input-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Jordan Rivera" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="jordan@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="telephone">Telephone</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="+1 (555) 234-5678">
+                </div>
+
+                <div class="input-group">
+                    <label for="about">Tell us about yourself</label>
+                    <textarea id="about" name="about" rows="4" maxlength="600" placeholder="No more than 600 characters long"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="size">Size</label>
+                    <select id="size" name="size">
+                        <option value="5" selected>5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+                    <small class="helper-text">Sizes reflect standard US men's sizes</small>
+                </div>
+
+                <fieldset class="option-group">
+                    <legend class="section-label">Sneaker Color</legend>
+                    <p class="sub-label">Color</p>
+
+                    <label class="choice-item">
+                        <input type="radio" name="color" value="red">
+                        <span>Red</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="color" value="blue">
+                        <span>Blue</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="color" value="black">
+                        <span>Black</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="color" value="silver">
+                        <span>Silver</span>
+                    </label>
+                </fieldset>
+
+                <fieldset class="option-group">
+                    <legend class="section-label">Add-on Features</legend>
+                    <p class="sub-label">Feature</p>
+
+                    <label class="choice-item">
+                        <input type="checkbox" name="features" value="sparkley-laces">
+                        <span>Sparkley laces</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="checkbox" name="features" value="metallic-logo" checked>
+                        <span>Metallic logo</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="checkbox" name="features" value="light-up-heels">
+                        <span>Light-up heels</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="checkbox" name="features" value="mp3-enabled">
+                        <span>MP3-enabled</span>
+                    </label>
+                </fieldset>
+
+                <button type="submit" class="submit-btn">ENTER</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>
